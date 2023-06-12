@@ -38,21 +38,25 @@ const calculator = {
         switch (value) {
             case '=' :
                 //calculate the answer
-
+                this.calcAnswer(this.displayText)
                 break;
             case 'AC' :
                 // clear screen and stored value 
+                this.clearAll()
 
                 break;
             case '.':
                 if (this.displayText == 0) {
                     // pass '0.' into add text method
+                    this.addText('0.')
                 } else {
                     // add value to text string
+                    this.addText(value)
                 }
                 break;
             default:
                 // add value to text string 
+                this.addText(value)
 
                 break;
 
@@ -77,12 +81,32 @@ const calculator = {
             }
             this.displayText += value 
             //output display text to screen 
+            this.outputText(this.displayText)
 
             
 
 
             
         },
+
+
+        outputText(text) {
+            document.querySelector('.calculator-screen').value = text 
+
+        },
+
+
+        calcAnswer(equation) { 
+            let result = Function("return " + equation)()
+            this.outputText(result)
+
+        }, 
+
+        clearAll() {
+            this.displayText = '0',
+            this.prevTotal = null, 
+            this.outputText(this.displayText)
+        }
     
 
 }
